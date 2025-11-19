@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAMEERA FURNITURE - Premium Quality Furniture</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script>
+        const icons = {
+            menu: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>',
+            x: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>',
+            cart: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>',
+            mapPin: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>',
+            phone: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>',
+            sofa: '<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 7h20M4 7v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7M6 7v8M18 7v8M6 15h12"></path><rect x="4" y="4" width="2" height="3"></rect><rect x="18" y="4" width="2" height="3"></rect></svg>',
+            award: '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>',
+            truck: '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="6" width="15" height="12"></rect><path d="M16 6h6v10"></path><circle cx="5.5" cy="20.5" r="2.5"></circle><circle cx="18.5" cy="20.5" r="2.5"></circle></svg>',
+            shield: '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>',
+            plus: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>',
+            minus: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line></svg>',
+            trash: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path><line x1="10" y1="11" x2="10" y2="17"></line><line x1="14" y1="11" x2="14" y2="17"></line></svg>',
+            bag: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>'
+        };
+
+        const products = [
+            { id: 1, name: "Modern Sofa Set", description: "3-seater comfortable sofa with premium fabric", price: 85000, image: "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=800" },
+            { id: 2, name: "Dining Table Set", description: "6-seater wooden dining table with chairs", price: 95000, image: "https://images.unsplash.com/photo-1617806118233-18e1de247200?w=800" },
+            { id: 3, name: "King Size Bed", description: "Luxury king size bed with storage", price: 125000, image: "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=800" },
+            { id: 4, name: "Office Desk", description: "Spacious work desk with drawers", price: 45000, image: "https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?w=800" },
+            { id: 5, name: "Wardrobe", description: "4-door wardrobe with mirror", price: 75000, image: "https://images.unsplash.com/photo-1595428774223-ef52624120d2?w=800" },
+            { id: 6, name: "TV Stand", description: "Modern TV cabinet with storage", price: 35000, image: "https://images.unsplash.com/photo-1616486029423-aaa4789e8c9a?w=800" },
+            { id: 7, name: "Coffee Table", description: "Elegant glass top coffee table", price: 25000, image: "https://images.unsplash.com/photo-1532372576444-dda954194ad0?w=800" },
+            { id: 8, name: "Bookshelf", description: "5-tier wooden bookshelf", price: 32000, image: "https://images.unsplash.com/photo-1594620302200-9a762244a156?w=800" },
+            { id: 9, name: "Recliner Chair", description: "Comfortable reclining chair", price: 55000, image: "https://images.unsplash.com/photo-1592078615290-033ee584e267?w=800" },
+            { id: 10, name: "Dressing Table", description: "Modern dressing table with mirror", price: 42000, image: "https://images.unsplash.com/photo-1596205250168-c3a196e3d6e7?w=800" },
+            { id: 11, name: "Study Table", description: "Compact study table for students", price: 28000, image: "https://images.unsplash.com/photo-1611269154421-4e27233ac5c7?w=800" },
+            { id: 12, name: "Shoe Rack", description: "Multi-tier shoe storage rack", price: 18000, image: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=800" }
+        ];
+
+        let cart = [];
+        let isMenuOpen = false;
+        let isCartOpen = false;
+
+        function scrollToSection(id) {
+            document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+            isMenuOpen = false;
+            render();
+        }
+
+        function addToCart(id, name, desc, price, image) {
+            const existing = cart.find(item => item.id === id);
+            if (existing) existing.quantity++;
+            else cart.push({ id, name, description: desc, price, image, quantity: 1 });
+            render();
+        }
+
+        function updateQuantity(id, qty) {
+            if (qty === 0) cart = cart.filter(item => item.id !== id);
+            else {
+                const item = cart.find(item => item.id === id);
+                if (item) item.quantity = qty;
+            }
+            render();
+        }
+
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            render();
+        }
+
+        function handleCheckout() {
+            const orderText = cart.map(item => `${item.name} x ${item.quantity} - Rs. ${(item.price * item.quantity).toLocaleString()}`).join('\n');
+            const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+            const message = `Hello! I would like to order:\n\n${orderText}\n\nTotal: Rs. ${total.toLocaleString()}`;
+            window.open(`https://wa.me/94785492555?text=${encodeURIComponent(message)}`, '_blank');
+        }
+
+        function render() {
+            const root = document.getElementById('root');
+            const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const cartTotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+
+            root.innerHTML = `
+                <div class="min-h-screen bg-white">
+                    <nav class="fixed top-0 w-full bg-white/95 backdrop-blur-sm shadow-md z-40">
+                        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <div class="flex justify-between items-center h-16">
+                                <div class="text-2xl font-bold bg-gradient-to-r from-amber-600 to-orange-600 bg-clip-text text-transparent">SAMEERA FURNITURE</div>
+                                <div class="hidden md:flex space-x-8">
+                                    <button onclick="scrollToSection('home')" class="text-gray-700 hover:text-amber-600 transition">Home</button>
+                                    <button onclick="scrollToSection('products')" class="text-gray-700 hover:text-amber-600 transition">Products</button>
+                                    <button onclick="scrollToSection('about')" class="text-gray-700 hover:text-amber-600 transition">About</button>
+                                    <button onclick="scrollToSection('contact')" class="text-gray-700 hover:text-amber-600 transition">Contact</button>
+                                </div>
+                                <div class="flex items-center gap-4">
+                                    <button onclick="isCartOpen=!isCartOpen;render()" class="relative p-2 hover:bg-gray-100 rounded-full text-amber-600">${icons.cart}${cartCount > 0 ? `<span class="absolute -top-1 -right-1 bg-red-500 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center font-bold">${cartCount}</span>` : ''}</button>
+                                    <button onclick="isMenuOpen=!isMenuOpen;render()" class="md:hidden">${isMenuOpen ? icons.x : icons.menu}</button>
+                                </div>
+                            </div>
+                        </div>
+                        ${isMenuOpen ? `<div class="md:hidden bg-white border-t"><div class="px-4 py-3 space-y-2"><button onclick="scrollToSection('home')" class="block w-full text-left py-2 text-gray-700">Home</button><button onclick="scrollToSection('products')" class="block w-full text-left py-2 text-gray-700">Products</button><button onclick="scrollToSection('about')" class="block w-full text-left py-2 text-gray-700">About</button><button onclick="scrollToSection('contact')" class="block w-full text-left py-2 text-gray-700">Contact</button></div></div>` : ''}
+                    </nav>
+
+                    <section id="home" class="relative pt-16 min-h-screen flex items-center bg-gradient-to-br from-amber-50 via-orange-50 to-yellow-50">
+                        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+                            <div class="grid md:grid-cols-2 gap-12 items-center">
+                                <div>
+                                    <h1 class="text-5xl md:text-6xl font-bold mb-6"><span class="bg-gradient-to-r from-amber-600 to-orange-600 bg-clip-text text-transparent">SAMEERA FURNITURE</span><br><span class="text-gray-800">Transform Your Home</span></h1>
+                                    <p class="text-xl text-gray-600 mb-8">Premium quality furniture at affordable prices. Create the home of your dreams with our stunning collection.</p>
+                                    <div class="flex flex-col sm:flex-row gap-4">
+                                        <button onclick="scrollToSection('products')" class="bg-gradient-to-r from-amber-600 to-orange-600 text-white px-8 py-4 rounded-full font-semibold hover:shadow-lg transform hover:-translate-y-1 transition">Browse Products</button>
+                                        <a href="https://wa.me/94785492555" target="_blank" class="bg-green-500 text-white px-8 py-4 rounded-full font-semibold hover:shadow-lg transform hover:-translate-y-1 transition text-center">WhatsApp Us</a>
+                                    </div>
+                                </div>
+                                <div class="relative">
+                                    <div class="aspect-square rounded-[60px] overflow-hidden shadow-2xl">
+                                        <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=800" alt="Furniture" class="w-full h-full object-cover">
+                                    </div>
+                                    <div class="absolute -bottom-6 -right-6 bg-white rounded-3xl p-6 shadow-xl"><div class="text-amber-600 mb-2">${icons.sofa}</div><p class="font-semibold text-gray-800">Premium Quality</p><p class="text-gray-600 text-sm">Handcrafted Excellence</p></div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="py-20 bg-white">
+                        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <div class="grid md:grid-cols-3 gap-8">
+                                <div class="bg-white border-2 border-gray-100 rounded-3xl p-8 hover:shadow-xl transition transform hover:-translate-y-2">
+                                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-r from-amber-500 to-orange-500 flex items-center justify-center mb-6 text-white">${icons.award}</div>
+                                    <h3 class="text-2xl font-bold mb-4 text-gray-800">Quality Assured</h3>
+                                    <p class="text-gray-600">Premium quality furniture that lasts for years</p>
+                                </div>
+                                <div class="bg-white border-2 border-gray-100 rounded-3xl p-8 hover:shadow-xl transition transform hover:-translate-y-2">
+                                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-r from-blue-500 to-cyan-500 flex items-center justify-center mb-6 text-white">${icons.truck}</div>
+                                    <h3 class="text-2xl font-bold mb-4 text-gray-800">Free Delivery</h3>
+                                    <p class="text-gray-600">We deliver to your doorstep for free</p>
+                                </div>
+                                <div class="bg-white border-2 border-gray-100 rounded-3xl p-8 hover:shadow-xl transition transform hover:-translate-y-2">
+                                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-r from-green-500 to-emerald-500 flex items-center justify-center mb-6 text-white">${icons.shield}</div>
+                                    <h3 class="text-2xl font-bold mb-4 text-gray-800">Warranty</h3>
+                                    <p class="text-gray-600">All products come with manufacturer warranty</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="products" class="py-20 bg-gradient-to-br from-amber-50 to-orange-50">
+                        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <div class="text-center mb-16">
+                                <h2 class="text-4xl md:text-5xl font-bold mb-4">Our <span class="bg-gradient-to-r from-amber-600 to-orange-600 bg-clip-text text-transparent">Products</span></h2>
+                                <p class="text-xl text-gray-600">Browse our exclusive furniture collection</p>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                                ${products.map(p => `
+                                    <div class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition transform hover:-translate-y-2">
+                                        <div class="aspect-square overflow-hidden bg-gray-100">
+                                            <img src="${p.image}" alt="${p.name}" class="w-full h-full object-cover hover:scale-110 transition duration-500">
+                                        </div>
+                                        <div class="p-6">
+                                            <h3 class="text-xl font-bold text-gray-800 mb-2">${p.name}</h3>
+                                            <p class="text-gray-600 text-sm mb-4">${p.description}</p>
+                                            <div class="flex items-center justify-between">
+                                                <p class="text-2xl font-bold bg-gradient-to-r from-amber-600 to-orange-600 bg-clip-text text-transparent">Rs. ${p.price.toLocaleString()}</p>
+                                                <button onclick="addToCart(${p.id},'${p.name}','${p.description}',${p.price},'${p.image}')" class="bg-gradient-to-r from-amber-600 to-orange-600 text-white px-6 py-3 rounded-xl font-semibold hover:shadow-lg transform hover:-translate-y-1 transition flex items-center gap-2">${icons.cart}Add</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="about" class="py-20 bg-white">
+                        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <div class="grid md:grid-cols-2 gap-12 items-center">
+                                <div>
+                                    <h2 class="text-4xl md:text-5xl font-bold mb-6">About <span class="bg-gradient-to-r from-amber-600 to-orange-600 bg-clip-text text-transparent">Us</span></h2>
+                                    <p class="text-lg text-gray-600 mb-6">SAMEERA FURNITURE has been serving customers with quality furniture for years. We pride ourselves on offering premium products at competitive prices.</p>
+                                    <p class="text-lg text-gray-600 mb-6">Our expert craftsmen ensure every piece meets the highest standards. From modern designs to classic styles, we have something for every home.</p>
+                                    <ul class="space-y-3">
+                                        <li class="flex items-center gap-3 text-gray-700"><div class="w-2 h-2 rounded-full bg-amber-600"></div>Wide range of furniture</li>
+                                        <li class="flex items-center gap-3 text-gray-700"><div class="w-2 h-2 rounded-full bg-amber-600"></div>Competitive pricing</li>
+                                        <li class="flex items-center gap-3 text-gray-700"><div class="w-2 h-2 rounded-full bg-amber-600"></div>Quality guarantee</li>
+                                        <li class="flex items-center gap-3 text-gray-700"><div class="w-2 h-2 rounded-full bg-amber-600"></div>Professional delivery service</li>
+                                    </ul>
+                                </div>
+                                <div class="grid grid-cols-2 gap-4">
+                                    <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=400" alt="Furniture 1" class="rounded-2xl shadow-lg aspect-square object-cover">
+                                    <img src="https://images.unsplash.com/photo-1617806118233-18e1de247200?w=400" alt="Furniture 2" class="rounded-2xl shadow-lg aspect-square object-cover mt-8">
+                                    <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=400" alt="Furniture 3" class="rounded-2xl shadow-lg aspect-square object-cover -mt-8">
+                                    <img src="https://images.unsplash.com/photo-1532372576444-dda954194ad0?w=400" alt="Furniture 4" class="rounded-2xl shadow-lg aspect-square object-cover">
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="contact" class="py-20 bg-gradient-to-br from-amber-600 via-orange-600 to-yellow-600">
+                        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                            <div class="text-center mb-16">
+                                <h2 class="text-4xl md:text-5xl font-bold mb-4 text-white">Get in Touch</h2>
+                                <p class="text-xl text-white/90">Visit our showroom or contact us today</p>
+                            </div>
+                            <div class="grid md:grid-cols-2 gap-12">
+                                <div class="space-y-6">
+                                    <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 text-white">
+                                        <div class="flex items-start gap-4"><div class="flex-shrink-0 mt-1">${icons.mapPin}</div><div><h3 class="font-bold text-lg mb-2">Address</h3><p>28, Old Road, Pannipitiya, Sri Lanka</p></div></div>
+                                    </div>
+                                    <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 text-white">
+                                        <div class="flex items-start gap-4"><div class="flex-shrink-0 mt-1">${icons.phone}</div><div><h3 class="font-bold text-lg mb-2">Phone</h3><a href="tel:0113438900" class="hover:underline block">011 343 8900</a><a href="tel:0771298177" class="hover:underline block">077 129 8177</a></div></div>
+                                    </div>
+                                    <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-6 text-white">
+                                        <div class="flex items-start gap-4"><div class="flex-shrink-0 mt-1">${icons.cart}</div><div><h3 class="font-bold text-lg mb-2">WhatsApp Orders</h3><a href="https://wa.me/94785492555" target="_blank" class="hover:underline">078 549 2555</a></div></div>
+                                    </div>
+                                </div>
+                                <div class="bg-white rounded-3xl p-8 shadow-2xl">
+                                    <h3 class="text-2xl font-bold mb-6 text-gray-800">Send us a message</h3>
+                                    <form class="space-y-4" onsubmit="event.preventDefault();alert('Thank you! We will contact you soon.');return false;">
+                                        <input type="text" placeholder="Your Name" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-amber-500 focus:outline-none">
+                                        <input type="tel" placeholder="Phone Number" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-amber-500 focus:outline-none">
+                                        <textarea placeholder="Your Message" rows="4" required class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-amber-500 focus:outline-none"></textarea>
+                                        <button type="submit" class="w-full bg-gradient-to-r from-amber-600 to-orange-600 text-white px-8 py-4 rounded-xl font-semibold hover:shadow-lg transform hover:-translate-y-1 transition">Send Message</button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <footer class="bg-gray-900 text-white py-12">
+                        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                            <div class="text-3xl font-bold mb-4 bg-gradient-to-r from-amber-400 to-orange-400 bg-clip-text text-transparent">SAMEERA FURNITURE</div>
+                            <p class="text-gray-400 mb-6">Quality Furniture for Your Home</p>
+                            <p class="text-gray-500 text-sm">© 2024 Sameera Furniture. All rights reserved.</p>
+                        </div>
+                    </footer>
+
+                    ${isCartOpen ? `
+                        <div class="fixed inset-0 bg-black/50 z-50 flex items-end md:items-center justify-center">
+                            <div class="bg-white w-full md:max-w-2xl md:rounded-3xl rounded-t-3xl max-h-[90vh] flex flex-col">
+                                <div class="p-6 border-b flex items-center justify-between">
+                                    <h2 class="text-2xl font-bold flex items-center gap-2">${icons.bag}Your Cart (${cart.length})</h2>
+                                    <button onclick="isCartOpen=false;render()" class="p-2 hover:bg-gray-100 rounded-full">${icons.x}</button>
+                                </div>
+                                <div class="flex-1 overflow-y-auto p-6">
+                                    ${cart.length === 0 ? `<div class="text-center py-12"><div class="text-gray-300 mb-4 text-6xl">${icons.bag}</div><p class="text-gray-500 text-lg">Your cart is empty</p></div>` : `<div class="space-y-4">${cart.map(item => `<div class="flex gap-4 bg-gray-50 rounded-2xl p-4"><img src="${item.image}" alt="${item.name}" class="w-24 h-24 object-cover rounded-xl"><div class="flex-1"><h3 class="font-bold text-lg mb-1">${item.name}</h3><p class="text-amber-600 font-semibold mb-2">Rs. ${item.price.toLocaleString()}</p><div class="flex items-center gap-3"><button onclick="updateQuantity(${item.id}, ${item.quantity - 1})" class="w-8 h-8 rounded-lg bg-white border border-gray-300 flex items-center justify-center hover:bg-gray-100">${icons.minus}</button><span class="font-semibold w-8 text-center">${item.quantity}</span><button onclick="updateQuantity(${item.id}, ${item.quantity + 1})" class="w-8 h-8 rounded-lg bg-white border border-gray-300 flex items-center justify-center hover:bg-gray-100">${icons.plus}</button><button onclick="removeFromCart(${item.id})" class="ml-auto p-2 hover:bg-red-100 rounded-lg text-red-600">${icons.trash}</button></div></div></div>`).join('')}</div>`}
+                                </div>
+                                ${cart.length > 0 ? `<div class="p-6 border-t bg-gray-50"><div class="flex justify-between items-center mb-4"><span class="text-xl font-bold">Total:</span><span class="text-2xl font-bold text-amber-600">Rs. ${cartTotal.toLocaleString()}</span></div><button onclick="handleCheckout()" class="w-full bg-gradient-to-r from-green-500 to-green-600 text-white px-8 py-4 rounded-xl font-semibold hover:shadow-lg transition">Send Order via WhatsApp</button></div>` : ''}
+                            </div>
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+        }
+
+        render();
+    </script>
+</body>
+</html>
